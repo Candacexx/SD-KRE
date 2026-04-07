@@ -1,0 +1,76 @@
+model: qwen-max
+temperature: 1.0
+suffix: Counterfactual
+iteration: 5
+sample: 4
+max_iterations: 3000
+final_max_iterations: 5000
+num_eval: 5
+capture_video: false
+use_wandb: false
+wandb_username: ''
+wandb_project: ''
+env:
+  task: Cartpole
+  env_name: cartpole
+  description: to balance a pole on a cart so that the pole stays upright
+analyze_components: true
+use_component_history: true
+add_component_feedback: true
+progressive_modular: true
+progressive_stages: 3
+stage0_max_components: 4
+stage1_max_components: 5
+stage2_max_components: 6
+enable_counterfactual: false
+counterfactual_max_iterations: 3000
+counterfactual_min_performance: 0.1
+component_db_path: component_database.json
+max_components_per_task: 20
+component_importance_threshold: 0.3
+max_history_components: 3
+component_code_preview_length: 100
+save_component_analysis: true
+log_component_details: true
+use_counterfactual: false
+counterfactual_start_iter: 1
+counterfactual_selective: true
+counterfactual_min_baseline: 0.3
+ablation_strategy: progressive
+progressive_ablation_enabled: true
+progressive_ablation_coefficient: 0.3
+adaptive_ablation:
+  enabled: true
+  performance_thresholds:
+  - 0.2
+  - 0.5
+  - 0.8
+  strategies:
+  - weaken_0.1
+  - weaken_0.3
+  - weaken_0.5
+  - remove
+ablation_validation:
+  enabled: true
+  min_training_iterations: 100
+  performance_variance_threshold: 0.1
+  validate_ablation_results: true
+multi_scale_analysis:
+  enabled: false
+  scales:
+  - weaken_0.7
+  - weaken_0.4
+  - weaken_0.1
+  - remove
+  weights:
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+component_feedback_threshold: 0.7
+selective_analysis_threshold: 0.6
+visualization:
+  enabled: true
+  generate_html_report: true
+  tensorboard_integration: true
+  plot_component_evolution: true

@@ -1,0 +1,8 @@
+# @package _global_
+hydra:
+  run:
+    dir: ./outputs/${hydra.job.name}/${now:%Y-%m-%d}_${now:%H-%M-%S}_${hydra.job.name}_${env.task}_s${sample}_i${iteration}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}
+  sweep:
+    dir: ./outputs/${hydra.job.name}/${now:%Y-%m-%d}_${now:%H-%M-%S}_${hydra.job.name}_${env.task}_s${sample}_i${iteration}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}

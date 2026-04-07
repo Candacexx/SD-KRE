@@ -1,0 +1,36 @@
+# 模块化Eureka配置示例
+# 基于原始config.yaml，添加了组件分析相关配置
+
+defaults:
+  - config
+  - override hydra/output: modular
+
+# 组件分析配置
+analyze_components: true  # 是否分析奖励函数组件
+use_component_history: true  # 是否使用历史组件信息增强提示词
+add_component_feedback: true  # 是否将组件分析结果添加到反馈中
+
+# 渐进式模块化配置
+progressive_modular: true  # 是否启用渐进式模块化
+progressive_stages: 3  # 渐进式阶段数（0:基础, 1:中等, 2:完整）
+stage0_max_components: 4  # 阶段0最大组件数
+stage1_max_components: 5  # 阶段1最大组件数
+stage2_max_components: 6  # 阶段2最大组件数
+
+# 反事实分析配置（实验性）
+enable_counterfactual: false  # 是否启用反事实分析（计算成本较高）
+counterfactual_max_iterations: 50  # 反事实分析的简化训练迭代次数
+counterfactual_min_performance: 0.1  # 进行反事实分析的最小基线性能
+
+# 组件数据库配置
+component_db_path: "component_database.json"  # 组件数据库路径
+max_components_per_task: 20  # 每个任务最大保存的组件数量
+component_importance_threshold: 0.3  # 组件重要性阈值，低于此值的组件不会被重点推荐
+
+# 提示词增强配置
+max_history_components: 3  # 提示词中最多包含的历史组件数量
+component_code_preview_length: 100  # 组件代码预览长度
+
+# 调试配置
+save_component_analysis: true  # 是否保存组件分析结果
+log_component_details: true  # 是否记录组件详细信息

@@ -1,0 +1,9 @@
+# @package _global_
+# 原始版本输出配置 - 包含时间戳
+hydra:
+  run:
+    dir: ./outputs/sd_kre_original/${now:%Y%m%d}_${now:%H%M%S}_original_${env.env_name}_s${sample}_i${iteration}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}
+  sweep:
+    dir: ./outputs/sd_kre_original/${now:%Y%m%d}_${now:%H%M%S}_original_${env.env_name}_s${sample}_i${iteration}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}
